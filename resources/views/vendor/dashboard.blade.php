@@ -25,15 +25,26 @@
     </a>
 </div>
 
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<div class="space-y-8">
 
-    <!-- TABLA DE PRODUCTOS DEL NEGOCIO -->
-    <div class="lg:col-span-8 space-y-4">
-        <h2 class="text-lg font-bold text-gray-900">Inventario de productos</h2>
+    <!-- INVENTARIO DE PRODUCTOS -->
+    <section class="space-y-4">
+
+        <div class="flex items-center justify-between">
+            <h2 class="text-lg font-bold text-gray-900">
+                Inventario de productos
+            </h2>
+
+            <span class="text-xs text-gray-500">
+                {{ $products->total() }} productos
+            </span>
+        </div>
 
         <div class="bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden">
+
             <div class="overflow-x-auto">
-                <table class="w-full text-left text-xs">
+                <table class="w-full min-w-[650px] text-left text-sm">
+
                     <thead class="bg-gray-50 text-gray-500 uppercase border-b border-gray-200">
                         <tr>
                             <th class="p-4">Producto</th>
@@ -42,75 +53,246 @@
                             <th class="p-4 text-right">Acciones</th>
                         </tr>
                     </thead>
+
                     <tbody class="divide-y divide-gray-100">
+
                         @forelse($products as $product)
+
                             <tr class="hover:bg-gray-50 transition">
-                                <td class="p-4 flex items-center gap-3">
-                                    <div class="w-10 h-10 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0 border flex items-center justify-center">
-                                        @if($product->main_image)
-                                            <img src="{{ asset('storage/' . $product->main_image) }}" class="w-full h-full object-cover">
-                                        @else
-                                            <i class="fa-solid fa-image text-gray-300"></i>
-                                        @endif
-                                    </div>
-                                    <span class="font-bold text-gray-800 line-clamp-1">{{ $product->name }}</span>
-                                </td>
-                                <td class="p-4 font-bold text-brand-dark">${{ number_format($product->price, 2) }}</td>
+
                                 <td class="p-4">
-                                    <span class="px-2.5 py-1 rounded-full font-bold {{ $product->stock > 5 ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700' }}">
+                                    <div class="flex items-center gap-3">
+
+                                        <div class="w-12 h-12 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0 border flex items-center justify-center">
+
+                                            @if($product->main_image)
+                                                <img
+                                                    src="{{ asset('storage/' . $product->main_image) }}"
+                                                    alt="{{ $product->name }}"
+                                                    class="w-full h-full object-cover"
+                                                >
+                                            @else
+                                                <i class="fa-solid fa-image text-gray-300"></i>
+                                            @endif
+
+                                        </div>
+
+                                        <span class="font-bold text-gray-800">
+                                            {{ $product->name }}
+                                        </span>
+
+                                    </div>
+                                </td>
+
+                                <td class="p-4 font-bold text-gray-800 whitespace-nowrap">
+                                    ${{ number_format($product->price, 2) }}
+                                </td>
+
+                                <td class="p-4">
+                                    <span class="px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap
+                                        {{ $product->stock > 5 ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700' }}">
                                         {{ $product->stock }} pzas
                                     </span>
                                 </td>
-                               <td class="p-4 text-right flex items-center justify-end gap-2">
-                                    <!-- Botón Editar -->
-                                    <a href="{{ route('vendor.products.edit', $product->id) }}" class="text-blue-600 hover:text-blue-800 p-1.5 transition" title="Editar producto">
-                                        <i class="fa-solid fa-pen-to-square"></i>
-                                    </a>
 
-                                    <!-- Botón Eliminar -->
-                                    <form action="{{ route('vendor.products.destroy', $product->id) }}" method="POST" class="inline">
-                                        @csrf
-                                        <button type="submit" onclick="return confirm('¿Estás seguro de eliminar este producto?')" class="text-red-500 hover:text-red-700 p-1.5 transition" title="Eliminar">
-                                            <i class="fa-solid fa-trash-can"></i>
-                                        </button>
-                                    </form>
+                                <td class="p-4">
+                                    <div class="flex items-center justify-end gap-3">
+
+                                        <a
+                                            href="{{ route('vendor.products.edit', $product->id) }}"
+                                            class="text-blue-600 hover:text-blue-800 p-2"
+                                            title="Editar producto"
+                                        >
+                                            <i class="fa-solid fa-pen-to-square"></i>
+                                        </a>
+
+                                        <form
+                                            action="{{ route('vendor.products.destroy', $product->id) }}"
+                                            method="POST"
+                                        >
+                                            @csrf
+
+                                            <button
+                                                type="submit"
+                                                onclick="return confirm('¿Estás seguro de eliminar este producto?')"
+                                                class="text-red-500 hover:text-red-700 p-2"
+                                                title="Eliminar producto"
+                                            >
+                                                <i class="fa-solid fa-trash-can"></i>
+                                            </button>
+                                        </form>
+
+                                    </div>
                                 </td>
+
                             </tr>
+
                         @empty
+
                             <tr>
-                                <td colspan="4" class="p-8 text-center text-gray-400">
-                                    Aún no has registrado productos en tu tienda.
+                                <td colspan="4" class="p-10 text-center text-gray-400">
+                                    <i class="fa-solid fa-box-open text-3xl mb-3"></i>
+                                    <p>Aún no has registrado productos.</p>
                                 </td>
                             </tr>
+
                         @endforelse
+
                     </tbody>
+
                 </table>
             </div>
+
             <div class="p-4 border-t border-gray-100">
                 {{ $products->links() }}
             </div>
+
         </div>
-    </div>
 
-    <!-- PEDIDOS RECIBIÓ LA TIENDA -->
-    <div class="lg:col-span-4 space-y-4">
-        <h2 class="text-lg font-bold text-gray-900">Últimos pedidos recibidos</h2>
+    </section>
 
-        <div class="bg-white border border-gray-200 rounded-2xl shadow-sm p-5 space-y-4">
+
+    <!-- ÚLTIMOS PEDIDOS RECIBIDOS -->
+    <section class="space-y-4">
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+
+            <div>
+                <h2 class="text-lg font-bold text-gray-900">
+                    Últimos pedidos recibidos
+                </h2>
+
+                <p class="text-sm text-gray-500 mt-1">
+                    Consulta las compras realizadas en tu negocio.
+                </p>
+            </div>
+
+            <a
+                href="{{ route('vendor.orders.index') }}"
+                class="inline-flex items-center justify-center gap-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-sm px-4 py-3 rounded-xl transition"
+            >
+                Ver todos los pedidos
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+
             @forelse($orders as $order)
-                <div class="border-b border-gray-100 pb-3 text-xs space-y-1">
-                    <div class="flex justify-between font-bold text-gray-800">
-                        <span>#{{ $order->order_code }}</span>
-                        <span class="text-brand-green">${{ number_format($order->total, 2) }}</span>
+
+                <div class="bg-white border border-gray-200 rounded-2xl shadow-sm p-5 hover:shadow-md transition">
+
+                    <!-- Número y total -->
+                    <div class="flex items-start justify-between gap-3 mb-4">
+
+                        <div class="min-w-0">
+                            <p class="text-xs text-gray-400 font-semibold">
+                                NÚMERO DE PEDIDO
+                            </p>
+
+                            <h3 class="font-black text-gray-900 text-sm mt-1 break-words">
+                                #{{ $order->order_code }}
+                            </h3>
+                        </div>
+
+                        <span class="text-emerald-700 font-black whitespace-nowrap">
+                            ${{ number_format($order->total, 2) }}
+                        </span>
+
                     </div>
-                    <p class="text-gray-500">Entrega: <span class="capitalize font-semibold">{{ $order->delivery_type }}</span></p>
-                    <p class="text-gray-400 text-[10px]">{{ $order->created_at->diffForHumans() }}</p>
+
+
+                    <!-- Estado -->
+                    @php
+                        $statusLabels = [
+                            'pendiente' => 'Pendiente',
+                            'confirmado' => 'Confirmado',
+                            'en_preparacion' => 'En preparación',
+                            'en_ruta' => 'En ruta',
+                            'listo_recoger' => 'Listo para recoger',
+                            'entregado' => 'Entregado',
+                            'cancelado' => 'Cancelado',
+                        ];
+
+                        $statusColors = [
+                            'pendiente' => 'bg-amber-100 text-amber-800',
+                            'confirmado' => 'bg-blue-100 text-blue-800',
+                            'en_preparacion' => 'bg-indigo-100 text-indigo-800',
+                            'en_ruta' => 'bg-purple-100 text-purple-800',
+                            'listo_recoger' => 'bg-cyan-100 text-cyan-800',
+                            'entregado' => 'bg-green-100 text-green-800',
+                            'cancelado' => 'bg-red-100 text-red-800',
+                        ];
+                    @endphp
+
+                    <div class="mb-4">
+                        <span class="inline-flex px-3 py-1 rounded-full text-xs font-bold
+                            {{ $statusColors[$order->status] ?? 'bg-gray-100 text-gray-700' }}">
+                            {{ $statusLabels[$order->status] ?? $order->status }}
+                        </span>
+                    </div>
+
+
+                    <!-- Entrega -->
+                    <div class="space-y-2 text-sm text-gray-600">
+
+                        <p>
+                            <i class="fa-solid fa-truck w-5 text-gray-400"></i>
+
+                            {{ $order->delivery_type === 'domicilio'
+                                ? 'Entrega a domicilio'
+                                : 'Recoger en local' }}
+                        </p>
+
+                        <p class="text-xs text-gray-400">
+                            <i class="fa-regular fa-clock w-5"></i>
+                            {{ $order->created_at->diffForHumans() }}
+                        </p>
+
+                    </div>
+
+
+                    <!-- Ver pedido -->
+                    <div class="border-t border-gray-100 mt-4 pt-4">
+
+                        <a
+                            href="{{ route('vendor.orders.show', $order->id) }}"
+                            class="flex items-center justify-center gap-2 w-full bg-gray-900 hover:bg-gray-800 text-white font-bold text-sm py-3 rounded-xl transition"
+                        >
+                            Ver detalles del pedido
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
                 </div>
+
             @empty
-                <p class="text-xs text-gray-400 text-center py-6">No hay pedidos registrados todavía.</p>
+
+                <div class="col-span-full bg-white border border-gray-200 rounded-2xl p-10 text-center">
+
+                    <i class="fa-solid fa-box-open text-4xl text-gray-300 mb-3"></i>
+
+                    <h3 class="font-bold text-gray-700">
+                        Todavía no tienes pedidos
+                    </h3>
+
+                    <p class="text-sm text-gray-400 mt-2">
+                        Cuando un cliente realice una compra,
+                        aparecerá aquí.
+                    </p>
+
+                </div>
+
             @endforelse
+
         </div>
-    </div>
+
+    </section>
+
+</div>
 
 </div>
 @endsection

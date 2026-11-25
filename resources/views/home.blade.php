@@ -60,9 +60,21 @@
     <i class="fa-regular fa-heart"></i>
 </button>
 
-<!-- Imagen con enlace -->
-<a href="{{ route('catalog.show', $product->id) }}" class="h-48 bg-gray-100 flex items-center justify-center block overflow-hidden">
-    <i class="fa-solid fa-image text-4xl text-gray-300"></i>
+<!-- Imagen del producto -->
+<a href="{{ route('catalog.show', $product->id) }}"
+   class="h-48 bg-gray-100 flex items-center justify-center block overflow-hidden">
+
+    @if($product->main_image)
+        <img
+            src="{{ asset('storage/' . $product->main_image) }}"
+            alt="{{ $product->name }}"
+            class="w-full h-full object-cover hover:scale-105 transition duration-300"
+            loading="lazy"
+        >
+    @else
+        <i class="fa-solid fa-image text-4xl text-gray-300"></i>
+    @endif
+
 </a>
 
 <!-- Contenido -->

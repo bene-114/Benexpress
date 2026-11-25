@@ -73,40 +73,95 @@
                     </div>
                 @endforeach
 
-                <!-- Línea de Seguimiento del Pedido -->
-                <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
-                    <div class="grid grid-cols-4 text-center text-[10px] font-bold text-gray-500 relative">
-                        
-                        <div class="space-y-1">
-                            <div class="w-6 h-6 bg-brand-green text-white rounded-full flex items-center justify-center mx-auto text-xs">
-                                <i class="fa-solid fa-check"></i>
-                            </div>
-                            <span class="block text-brand-green font-bold">Pedido confirmado</span>
-                        </div>
+              <!-- Seguimiento dinámico del pedido -->
+@php
+    $isPickup = $order->delivery_type === 'recoleccion';
 
-                        <div class="space-y-1">
-                            <div class="w-6 h-6 bg-gray-200 text-gray-600 rounded-full flex items-center justify-center mx-auto text-xs">
-                                <i class="fa-solid fa-box"></i>
-                            </div>
-                            <span>En preparación</span>
-                        </div>
+    $steps = [
+        [
+            'status' => 'confirmado',
+            'label' => 'Pedido confirmado',
+            'icon' => 'fa-check',
+        ],
+        [
+            'status' => 'en_preparacion',
+            'label' => 'En preparación',
+            'icon' => 'fa-box',
+        ],
+        [
+            'status' => $isPickup ? 'listo_recoger' : 'en_ruta',
+            'label' => $isPickup ? 'Listo para recoger' : 'En ruta',
+            'icon' => $isPickup ? 'fa-store' : 'fa-truck',
+        ],
+        [
+            'status' => 'entregado',
+            'label' => 'Entregado',
+            'icon' => 'fa-house',
+        ],
+    ];
 
-                        <div class="space-y-1">
-                            <div class="w-6 h-6 bg-gray-200 text-gray-600 rounded-full flex items-center justify-center mx-auto text-xs">
-                                <i class="fa-solid fa-truck"></i>
-                            </div>
-                            <span>En ruta</span>
-                        </div>
+    $currentStep = collect($steps)->search(
+        fn($step) => $step['status'] === $order->status
+    );
 
-                        <div class="space-y-1">
-                            <div class="w-6 h-6 bg-gray-200 text-gray-600 rounded-full flex items-center justify-center mx-auto text-xs">
-                                <i class="fa-solid fa-house"></i>
-                            </div>
-                            <span>Entregado</span>
-                        </div>
+    if ($order->status === 'confirmado') {
+        $currentStep = 0;
+    }
+@endphp
+
+<div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+
+    @if($order->status === 'cancelado')
+
+        <div class="text-center text-red-600 font-bold">
+            <i class="fa-solid fa-circle-xmark mr-2"></i>
+            Pedido cancelado
+        </div>
+
+    @elseif($order->status === 'pendiente')
+
+        <div class="text-center">
+            <span class="text-amber-600 font-bold text-sm">
+                <i class="fa-solid fa-clock mr-2"></i>
+                Pendiente de confirmación del proveedor
+            </span>
+            <p class="text-xs text-gray-500 mt-1">
+                El proveedor verificará la recepción del pago.
+            </p>
+        </div>
+
+    @else
+
+        <div class="grid grid-cols-4 text-center text-[10px] sm:text-xs font-bold relative">
+
+            @foreach($steps as $index => $step)
+
+                @php
+                    $completed = $currentStep !== false && $index <= $currentStep;
+                @endphp
+
+                <div class="space-y-2">
+
+                    <div class="w-7 h-7 rounded-full flex items-center justify-center mx-auto
+                        {{ $completed ? 'bg-emerald-600 text-white' : 'bg-gray-200 text-gray-500' }}">
+
+                        <i class="fa-solid {{ $step['icon'] }}"></i>
 
                     </div>
+
+                    <span class="block {{ $completed ? 'text-emerald-700' : 'text-gray-500' }}">
+                        {{ $step['label'] }}
+                    </span>
+
                 </div>
+
+            @endforeach
+
+        </div>
+
+    @endif
+
+</div>
 
             </div>
         @empty

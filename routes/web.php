@@ -9,6 +9,8 @@ use App\Http\Controllers\StoreController;
 use App\Http\Controllers\VendorProductController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\Auth\PasswordResetController;
+use App\Http\Controllers\VendorOrderController;
+
 
 // Ventana 1: Página Principal
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -51,6 +53,13 @@ Route::middleware('auth')->group(function () {
     Route::post('/mi-negocio/productos/eliminar/{id}', [VendorProductController::class, 'destroy'])->name('vendor.products.destroy');
     Route::get('/mi-negocio/productos/editar/{id}', [VendorProductController::class, 'edit'])->name('vendor.products.edit');
     Route::post('/mi-negocio/productos/actualizar/{id}', [VendorProductController::class, 'update'])->name('vendor.products.update');
+    // Gestión de pedidos del proveedor
+    Route::get('/mi-negocio/pedidos', [VendorOrderController::class, 'index'])
+    ->name('vendor.orders.index');
+    Route::get('/mi-negocio/pedidos/{id}', [VendorOrderController::class, 'show'])
+    ->name('vendor.orders.show');
+    Route::patch('/mi-negocio/pedidos/{id}/estado', [VendorOrderController::class, 'updateStatus'])
+    ->name('vendor.orders.status');
     //rutas del admin
     Route::get('/admin', [AdminController::class, 'index'])->name('admin.dashboard');
     Route::post('/admin/categorias', [AdminController::class, 'storeCategory'])->name('admin.categories.store');
