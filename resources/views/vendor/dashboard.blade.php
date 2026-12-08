@@ -25,6 +25,106 @@
     </a>
 </div>
 
+<!-- BANNERS DE GESTIÓN DE PEDIDOS -->
+<section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-8">
+
+    <!-- PEDIDOS RECIBIDOS -->
+    <a href="{{ route('vendor.orders.index') }}"
+       class="group bg-white border border-gray-200 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-sm font-semibold text-gray-500">Recibidos</p>
+                <h3 class="text-3xl font-black text-gray-900 mt-2">
+                    {{ $ordersReceived }}
+                </h3>
+                <p class="text-xs text-gray-400 mt-1">Todos los pedidos</p>
+            </div>
+
+            <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-box-open"></i>
+            </div>
+        </div>
+
+        <p class="text-xs font-bold text-emerald-700 mt-4 group-hover:underline">
+            Gestionar pedidos <i class="fa-solid fa-arrow-right ml-1"></i>
+        </p>
+    </a>
+
+
+    <!-- PEDIDOS PENDIENTES -->
+    <a href="{{ route('vendor.orders.index', ['status' => 'pendiente']) }}"
+       class="group bg-white border border-gray-200 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-amber-500">
+
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-sm font-semibold text-gray-500">Pendientes</p>
+                <h3 class="text-3xl font-black text-amber-600 mt-2">
+                    {{ $ordersPending }}
+                </h3>
+                <p class="text-xs text-gray-400 mt-1">Esperando confirmación</p>
+            </div>
+
+            <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-clock"></i>
+            </div>
+        </div>
+
+        <p class="text-xs font-bold text-amber-700 mt-4 group-hover:underline">
+            Revisar pendientes <i class="fa-solid fa-arrow-right ml-1"></i>
+        </p>
+    </a>
+
+
+    <!-- PEDIDOS EN PREPARACIÓN -->
+    <a href="{{ route('vendor.orders.index', ['status' => 'en_preparacion']) }}"
+       class="group bg-white border border-gray-200 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-sm font-semibold text-gray-500">En preparación</p>
+                <h3 class="text-3xl font-black text-blue-600 mt-2">
+                    {{ $ordersPreparing }}
+                </h3>
+                <p class="text-xs text-gray-400 mt-1">Pedidos activos</p>
+            </div>
+
+            <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-gears"></i>
+            </div>
+        </div>
+
+        <p class="text-xs font-bold text-blue-700 mt-4 group-hover:underline">
+            Gestionar preparación <i class="fa-solid fa-arrow-right ml-1"></i>
+        </p>
+    </a>
+
+
+    <!-- PEDIDOS COMPLETADOS -->
+    <a href="{{ route('vendor.orders.index', ['status' => 'entregado']) }}"
+       class="group bg-white border border-gray-200 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-green-500">
+
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-sm font-semibold text-gray-500">Completados</p>
+                <h3 class="text-3xl font-black text-green-600 mt-2">
+                    {{ $ordersCompleted }}
+                </h3>
+                <p class="text-xs text-gray-400 mt-1">Pedidos entregados</p>
+            </div>
+
+            <div class="w-12 h-12 rounded-xl bg-green-100 text-green-600 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+        </div>
+
+        <p class="text-xs font-bold text-green-700 mt-4 group-hover:underline">
+            Ver completados <i class="fa-solid fa-arrow-right ml-1"></i>
+        </p>
+    </a>
+
+</section>
+
 <div class="space-y-8">
 
     <!-- INVENTARIO DE PRODUCTOS -->

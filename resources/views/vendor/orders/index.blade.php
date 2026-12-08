@@ -41,6 +41,57 @@
         </div>
     @endif
 
+    <!-- FILTROS DE PEDIDOS -->
+@php
+    $currentStatus = request('status', 'todos');
+@endphp
+
+<div class="mb-6">
+    <div class="flex flex-wrap gap-2">
+
+        <!-- TODOS -->
+        <a href="{{ route('vendor.orders.index') }}"
+           class="px-4 py-3 rounded-xl text-sm font-bold transition
+           {{ $currentStatus === 'todos'
+                ? 'bg-emerald-700 text-white shadow-sm'
+                : 'bg-white border border-gray-200 text-gray-600 hover:bg-emerald-50' }}">
+            <i class="fa-solid fa-boxes-stacked mr-1"></i>
+            Todos
+        </a>
+
+        <!-- PENDIENTES -->
+        <a href="{{ route('vendor.orders.index', ['status' => 'pendiente']) }}"
+           class="px-4 py-3 rounded-xl text-sm font-bold transition
+           {{ $currentStatus === 'pendiente'
+                ? 'bg-amber-500 text-white shadow-sm'
+                : 'bg-white border border-gray-200 text-gray-600 hover:bg-amber-50' }}">
+            <i class="fa-solid fa-clock mr-1"></i>
+            Pendientes
+        </a>
+
+        <!-- EN PREPARACIÓN -->
+        <a href="{{ route('vendor.orders.index', ['status' => 'en_preparacion']) }}"
+           class="px-4 py-3 rounded-xl text-sm font-bold transition
+           {{ $currentStatus === 'en_preparacion'
+                ? 'bg-blue-600 text-white shadow-sm'
+                : 'bg-white border border-gray-200 text-gray-600 hover:bg-blue-50' }}">
+            <i class="fa-solid fa-gears mr-1"></i>
+            En preparación
+        </a>
+
+        <!-- COMPLETADOS -->
+        <a href="{{ route('vendor.orders.index', ['status' => 'entregado']) }}"
+           class="px-4 py-3 rounded-xl text-sm font-bold transition
+           {{ $currentStatus === 'entregado'
+                ? 'bg-green-600 text-white shadow-sm'
+                : 'bg-white border border-gray-200 text-gray-600 hover:bg-green-50' }}">
+            <i class="fa-solid fa-circle-check mr-1"></i>
+            Completados
+        </a>
+
+    </div>
+</div>
+
     <!-- Listado -->
     <div class="bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden">
 

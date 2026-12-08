@@ -14,20 +14,62 @@ use Illuminate\Support\Facades\Storage;
 
 class VendorProductController extends Controller
 {
-    public function index()
-    {
-        $user = Auth::user();
-        $vendor = VendorProfile::where('user_id', $user->id)->first();
+   public function index()
+{
+    $user = Auth::user();
 
-        if (!$vendor) {
-            return redirect()->route('home')->with('error', 'No cuentas con un perfil de proveedor.');
-        }
+    $vendor = VendorProfile::where('user_id', $user->id)->first();
 
-        $products = Product::where('vendor_profile_id', $vendor->id)->latest()->paginate(10);
-        $orders = Order::where('vendor_profile_id', $vendor->id)->latest()->take(5)->get();
-
-        return view('vendor.dashboard', compact('vendor', 'products', 'orders'));
+    if (!$vendor) {
+        return redirect()->route('home')
+            ->with('error', 'No cuentas con un perfil de proveedor.');
     }
+
+    // Productos del proveedor
+    $products = Product::where('vendor_profile_id', $vendor->id)
+        ->latest()
+        ->paginate(10);
+
+    // Últimos pedidos recibidos
+    $orders = Order::where('vendor_profile_id', $vendor->id)
+        ->latest()
+        ->take(5)
+        ->get();
+
+    // Total de pedidos recibidos
+    $ordersReceived = Order::where('vendor_profile_id', $vendor->id)
+        ->count();
+
+    // Pedidos pendientes
+    $ordersPending = Order::where('vendor_profile_id', $vendor->id)
+        ->where('status', 'pendiente')
+        ->count();
+
+    // Pedidos activos
+    $ordersPreparing = Order::where('vendor_profile_id', $vendor->id)
+        ->whereIn('status', [
+            'confirmado',
+            'en_preparacion',
+            'en_ruta',
+            'listo_recoger',
+        ])
+        ->count();
+
+    // Pedidos completados
+    $ordersCompleted = Order::where('vendor_profile_id', $vendor->id)
+        ->where('status', 'entregado')
+        ->count();
+
+    return view('vendor.dashboard', compact(
+        'vendor',
+        'products',
+        'orders',
+        'ordersReceived',
+        'ordersPending',
+        'ordersPreparing',
+        'ordersCompleted'
+    ));
+}
 
     public function create()
     {

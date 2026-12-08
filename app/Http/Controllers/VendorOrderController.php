@@ -17,17 +17,43 @@ class VendorOrderController extends Controller
     }
 
     // Mostrar todos los pedidos del proveedor
-    public function index()
-    {
-        $vendor = $this->getVendor();
+    public function index(Request $request)
+{
+    $vendor = $this->getVendor();
 
-        $orders = Order::with(['user', 'items.product'])
-            ->where('vendor_profile_id', $vendor->id)
-            ->latest()
-            ->paginate(10);
+    // Consulta inicial: pedidos del proveedor autenticado
+    $query = Order::with(['user', 'items.product'])
+        ->where('vendor_profile_id', $vendor->id);
 
-        return view('vendor.orders.index', compact('orders'));
+    // Aplicar filtro según el banner seleccionado
+    $status = $request->query('status');
+
+    switch ($status) {
+        case 'pendiente':
+            $query->where('status', 'pendiente');
+            break;
+
+        case 'en_preparacion':
+            $query->whereIn('status', [
+                'confirmado',
+                'en_preparacion',
+                'en_ruta',
+                'listo_recoger',
+            ]);
+            break;
+
+        case 'entregado':
+            $query->where('status', 'entregado');
+            break;
     }
+
+    $orders = $query
+        ->latest()
+        ->paginate(10)
+        ->withQueryString();
+
+    return view('vendor.orders.index', compact('orders'));
+}
 
     // Mostrar los detalles de un pedido
     public function show($id)
