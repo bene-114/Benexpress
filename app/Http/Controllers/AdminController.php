@@ -10,6 +10,7 @@ use App\Models\User;
 use App\Models\Product;
 use App\Models\Order;
 use App\Models\OrderItem;
+use Illuminate\Validation\Rule;
 
 class AdminController extends Controller
 {
@@ -107,7 +108,13 @@ class AdminController extends Controller
     public function storeCategory(Request $request)
     {
         $request->validate([
-            'name' => 'required|string|max:100|unique:categories,name',
+            'name' => [
+                'required',
+                'string',
+                'max:100',
+                Rule::unique('categories', 'name')
+                    ->where(fn ($query) => $query->where('type', $request->type)),
+            ],
             'type' => 'required|in:producto,tienda',
         ]);
 
@@ -116,10 +123,8 @@ class AdminController extends Controller
             'type' => $request->type,
         ]);
 
-        return back()->with(
-            'success',
-            'Categoría registrada correctamente por el administrador.'
-        );
+        return back()->with('success',
+            'Categoría creada correctamente.');
     }
 
     // Eliminar categoría
@@ -127,12 +132,18 @@ class AdminController extends Controller
     {
         $category = Category::findOrFail($id);
 
+        if (
+            $category->vendorProfiles()->exists() ||
+            $category->products()->exists()
+        ) {
+            return back()->with('error',
+                'No puedes eliminar esta categoría porque está siendo utilizada por una tienda o producto.');
+        }
+
         $category->delete();
 
-        return back()->with(
-            'success',
-            'Categoría eliminada del sistema.'
-        );
+        return back()->with('success',
+            'Categoría eliminada correctamente.');
     }
 
     // Aprobar o rechazar proveedores
@@ -333,5 +344,58 @@ public function products(Request $request)
         'search',
         'category'
     ));
+}
+
+// Gestión de categorías
+public function categories()
+{
+    $storeCategories = Category::withCount('vendorProfiles')
+        ->where('type', 'tienda')
+        ->orderBy('name')
+        ->get();
+
+    $productCategories = Category::withCount('products')
+        ->where('type', 'producto')
+        ->orderBy('name')
+        ->get();
+
+    return view('admin.categories', compact(
+        'storeCategories',
+        'productCategories'
+    ));
+}
+
+public function updateCategory(Request $request, $id)
+{
+    $category = Category::findOrFail($id);
+
+    $request->validate([
+        'name' => [
+            'required',
+            'string',
+            'max:100',
+            Rule::unique('categories', 'name')
+                ->where(fn ($query) => $query->where('type', $request->type))
+                ->ignore($category->id),
+        ],
+        'type' => 'required|in:tienda,producto',
+    ]);
+
+    // Evitar cambiar el tipo si ya está siendo utilizada.
+    if (
+        $request->type !== $category->type &&
+        ($category->vendorProfiles()->exists() || $category->products()->exists())
+    ) {
+        return back()->with('error',
+            'No puedes cambiar el tipo de una categoría que ya está en uso.');
+    }
+
+    $category->update([
+        'name' => $request->name,
+        'type' => $request->type,
+    ]);
+
+    return back()->with('success',
+        'Categoría actualizada correctamente.');
 }
 }

@@ -32,12 +32,13 @@
         Productos
         </a>
 
-        <a href="{{ route('admin.dashboard') }}#pedidos"
-           class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-100">
-            <i class="fa-solid fa-cart-shopping w-5"></i>
-            Pedidos
-        </a>
+        <a href="{{ route('admin.categories') }}"
+        class="flex items-center gap-3 px-4 py-3 rounded-xl {{ request()->routeIs('admin.categories') ? 'bg-emerald-50 text-emerald-700 font-bold' : 'text-gray-600 hover:bg-gray-100' }}">
 
+            <i class="fa-solid fa-tags w-5"></i>
+            Gestión de categorías
+
+        </a>
         <a href="{{ route('admin.dashboard') }}#envios"
            class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-100">
             <i class="fa-solid fa-truck w-5"></i>

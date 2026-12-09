@@ -54,13 +54,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/mi-negocio/productos/editar/{id}', [VendorProductController::class, 'edit'])->name('vendor.products.edit');
     Route::post('/mi-negocio/productos/actualizar/{id}', [VendorProductController::class, 'update'])->name('vendor.products.update');
     // Gestión de pedidos del proveedor
-    Route::get('/mi-negocio/pedidos', [VendorOrderController::class, 'index'])
-    ->name('vendor.orders.index');
-    Route::get('/mi-negocio/pedidos/{id}', [VendorOrderController::class, 'show'])
-    ->name('vendor.orders.show');
-    Route::patch('/mi-negocio/pedidos/{id}/estado', [VendorOrderController::class, 'updateStatus'])
-    ->name('vendor.orders.status');
+    Route::get('/mi-negocio/pedidos', [VendorOrderController::class, 'index'])->name('vendor.orders.index');
+    Route::get('/mi-negocio/pedidos/{id}', [VendorOrderController::class, 'show'])->name('vendor.orders.show');
+    Route::patch('/mi-negocio/pedidos/{id}/estado', [VendorOrderController::class, 'updateStatus'])->name('vendor.orders.status');
     //rutas del admin
+    Route::get('/admin/categorias', [AdminController::class, 'categories'])->name('admin.categories');
+    Route::patch('/admin/categorias/{id}', [AdminController::class, 'updateCategory'])->name('admin.categories.update');
     Route::get('/admin/productos', [AdminController::class, 'products'])->name('admin.products');
     Route::get('/admin/proveedores',[AdminController::class, 'vendors'])->name('admin.vendors');
     Route::patch('/admin/usuarios/{id}/rol', [AdminController::class, 'updateUserRole'])->name('admin.users.role');
