@@ -46,7 +46,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/carrito/agregar', [CartController::class, 'add'])->name('cart.add');
     Route::post('/carrito/eliminar/{id}', [CartController::class, 'remove'])->name('cart.remove');
     Route::post('/carrito/vaciar', [CartController::class, 'clear'])->name('cart.clear');
-//rutas del proveedor 
+    
+    Route::middleware('role:proveedor')->group(function(){
+    //rutas del proveedor 
     Route::get('/mi-negocio', [VendorProductController::class, 'index'])->name('vendor.dashboard');
     Route::get('/mi-negocio/productos/crear', [VendorProductController::class, 'create'])->name('vendor.products.create');
     Route::post('/mi-negocio/productos', [VendorProductController::class, 'store'])->name('vendor.products.store');
@@ -57,6 +59,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/mi-negocio/pedidos', [VendorOrderController::class, 'index'])->name('vendor.orders.index');
     Route::get('/mi-negocio/pedidos/{id}', [VendorOrderController::class, 'show'])->name('vendor.orders.show');
     Route::patch('/mi-negocio/pedidos/{id}/estado', [VendorOrderController::class, 'updateStatus'])->name('vendor.orders.status');
+    });
+
+    Route::middleware('role:admin')->group(
+        function(){
+
+        
     //rutas del admin
     Route::get('/admin/categorias', [AdminController::class, 'categories'])->name('admin.categories');
     Route::patch('/admin/categorias/{id}', [AdminController::class, 'updateCategory'])->name('admin.categories.update');
@@ -70,6 +78,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/admin/categorias', [AdminController::class, 'storeCategory'])->name('admin.categories.store');
     Route::delete('/admin/categorias/{id}', [AdminController::class, 'destroyCategory'])->name('admin.categories.destroy');
     Route::post('/admin/proveedores/{id}/estado', [AdminController::class, 'updateVendorStatus'])->name('admin.vendors.status');
+    });
 });
 
 
