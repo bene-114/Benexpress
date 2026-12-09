@@ -122,7 +122,21 @@
                 <a href="{{ route('home') }}" class="text-brand-green border-b-2 border-brand-green pb-1">Inicio</a>
                 <a href="{{ route('catalog.index') }}" class="text-gray-600 hover:text-brand-green pb-1">Productos</a>
                 <a href="{{route('stores.index')}}" class="hover:text-brand-green transition">Tiendas</a>
-                <a href="#" class="text-gray-600 hover:text-brand-green pb-1">Ofertas</a>
+                @auth
+    @if(Auth::user()->role === 'cliente')
+        <a href="{{ route('favorites.index') }}"
+           class="text-gray-600 hover:text-red-500 pb-1 flex items-center gap-2">
+            <i class="fa-solid fa-heart text-red-500"></i>
+            Favoritos
+        </a>
+    @endif
+@else
+    <a href="{{ route('login') }}"
+       class="text-gray-600 hover:text-red-500 pb-1 flex items-center gap-2">
+        <i class="fa-regular fa-heart text-red-500"></i>
+        Favoritos
+    </a>
+@endauth
                 <a href="{{ route('about') }}" class="hover:text-brand-green transition">Nosotros</a>
                 <a href="{{ route('contact') }}" class="hover:text-brand-green transition">Contacto</a>
             </div>

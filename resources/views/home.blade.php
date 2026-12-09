@@ -56,9 +56,10 @@
             <div class="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition relative flex flex-col justify-between">
                 <div>
                    <!-- Botón Favorito -->
-<button class="absolute top-3 right-3 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow text-gray-400 hover:text-red-500 z-10">
-    <i class="fa-regular fa-heart"></i>
-</button>
+    @include('favorites.button', [
+        'product' => $product,
+        'isFavorite' => in_array($product->id, $favoriteProductIds)
+    ])
 
 <!-- Imagen del producto -->
 <a href="{{ route('catalog.show', $product->id) }}"

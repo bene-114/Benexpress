@@ -16,9 +16,10 @@
     <div class="lg:col-span-5">
         <div class="bg-white p-4 rounded-2xl border border-gray-200 shadow-sm relative mb-4">
             <!-- Botón Favorito -->
-            <button class="absolute top-6 right-6 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-md text-gray-400 hover:text-red-500 transition z-10">
-                <i class="fa-regular fa-heart text-lg"></i>
-            </button>
+           @include('favorites.button', [
+    'product' => $product,
+    'isFavorite' => $isFavorite
+])
 
             <!-- Imagen Principal -->
             <div class="h-80 bg-gray-100 rounded-xl flex items-center justify-center overflow-hidden">
@@ -218,9 +219,10 @@
         @forelse($relatedProducts as $rel)
             <div class="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition relative flex flex-col justify-between">
                 <div>
-                    <button class="absolute top-3 right-3 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow text-gray-400 hover:text-red-500">
-                        <i class="fa-regular fa-heart"></i>
-                    </button>
+                   @include('favorites.button', [
+    'product' => $rel,
+    'isFavorite' => in_array($rel->id, $relatedFavoriteIds)
+])
                     <div class="h-44 bg-gray-100 flex items-center justify-center">
                         <i class="fa-solid fa-image text-4xl text-gray-300"></i>
                     </div>

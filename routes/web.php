@@ -10,7 +10,7 @@ use App\Http\Controllers\VendorProductController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\VendorOrderController;
-
+use App\Http\Controllers\FavoriteController;
 
 // Ventana 1: Página Principal
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -33,6 +33,15 @@ Route::get('/productos/{id}', [CatalogController::class, 'show'])->name('catalog
 
 // Rutas Protegidas (Exigen inicio de sesión obligatorio)
 Route::middleware('auth')->group(function () {
+
+// Favoritos del cliente
+Route::middleware('role:cliente')->group(function () {
+    Route::get('/favoritos', [FavoriteController::class, 'index'])
+        ->name('favorites.index');
+
+    Route::post('/favoritos/{product}/toggle', [FavoriteController::class, 'toggle'])
+        ->name('favorites.toggle');
+});
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     
     // Proceso de Compra (Ventanas 7 y 8)

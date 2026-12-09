@@ -54,9 +54,13 @@ class CatalogController extends Controller
 
         // 8. Paginación de 12 en 12 productos (tal como se muestra en los wireframes)
         $products = $query->paginate(12);
+        $favoriteProductIds = auth()->check()
+    ? auth()->user()->favorites()->pluck('product_id')->all()
+    : [];
 
         // 9. Retornar la vista del catálogo con los datos
-        return view('catalog.index', compact('products', 'categories'));
+        return view('catalog.index', compact('products', 'categories',
+        'favoriteProductIds'));
     }
 
     // Mostrar la Ventana 6: Detalle del Producto
@@ -71,6 +75,18 @@ class CatalogController extends Controller
             ->take(4)
             ->get();
 
-        return view('catalog.show', compact('product', 'relatedProducts'));
+        $isFavorite = auth()->check()
+        ? auth()->user()->favorites()
+            ->where('product_id', $product->id)
+            ->exists()
+        : false;
+
+    $relatedFavoriteIds = auth()->check()
+        ? auth()->user()->favorites()
+            ->whereIn('product_id', $relatedProducts->pluck('id'))
+            ->pluck('product_id')
+            ->all()
+        : [];    
+        return view('catalog.show', compact('product', 'relatedProducts', 'isFavorite', 'relatedFavoriteIds'));
     }
 }
