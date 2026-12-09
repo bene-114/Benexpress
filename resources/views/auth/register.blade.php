@@ -138,6 +138,109 @@
                     </div>
                 </div>
 
+                <!-- Términos y condiciones BENEXPRESS -->
+<div class="border border-gray-200 rounded-xl p-4 mb-5 bg-gray-50">
+
+    <div class="flex items-center gap-2 mb-3">
+        <i class="fa-solid fa-file-contract text-brand-green text-xl"></i>
+        <h3 class="font-bold text-gray-800 text-sm">
+            Términos y Condiciones de BENEXPRESS
+        </h3>
+    </div>
+
+    <p class="text-xs text-gray-500 mb-3">
+        Lee las condiciones que regulan el uso de nuestra plataforma.
+    </p>
+
+    <details class="group">
+        <summary class="cursor-pointer text-sm font-bold text-brand-green hover:underline">
+            Leer los 10 apartados de los términos y condiciones
+        </summary>
+
+        <div class="mt-3 bg-white border border-gray-200 rounded-lg p-4 max-h-72 overflow-y-auto text-xs text-gray-700 space-y-4">
+
+            <div>
+                <h4 class="font-bold text-gray-900 mb-1">1. Objeto y aceptación de los términos</h4>
+                <p>El presente documento establece las condiciones generales que regulan el acceso y uso de BENEXPRESS, así como las responsabilidades de las personas que utilizan sus servicios. Al registrarse o utilizar la plataforma, el usuario manifiesta su conocimiento y aceptación de las disposiciones aquí establecidas.</p>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-gray-900 mb-1">2. Registro y administración de cuentas</h4>
+                <p>Los usuarios deberán proporcionar información verídica y actualizada durante el proceso de registro. Cada cuenta será de uso personal y su titular será responsable de mantener la confidencialidad de sus credenciales de acceso, así como de las actividades realizadas mediante ella.</p>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-gray-900 mb-1">3. Condiciones de uso para los clientes</h4>
+                <p>Los clientes podrán consultar los productos y tiendas disponibles, agregar artículos al carrito y realizar pedidos mediante las opciones habilitadas en la plataforma. Antes de confirmar una compra, deberán revisar la información del producto, su precio, la tienda correspondiente y las condiciones de entrega y pago disponibles.</p>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-gray-900 mb-1">4. Condiciones de uso para los proveedores</h4>
+                <p>Los proveedores serán responsables de la información registrada en sus tiendas, incluyendo los datos de los productos, precios, descripciones y disponibilidad. Asimismo, deberán mantener actualizada dicha información y atender los pedidos recibidos de acuerdo con las condiciones establecidas para su operación.</p>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-gray-900 mb-1">5. Pedidos, pagos y entregas</h4>
+                <p>La realización de pedidos estará sujeta a la disponibilidad de los productos y a las condiciones establecidas por cada tienda. Las compras de productos pertenecientes a diferentes tiendas se gestionarán de manera independiente. Los usuarios deberán seleccionar las opciones de pago y entrega disponibles para cada compra.</p>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-gray-900 mb-1">6. Protección y tratamiento de la información</h4>
+                <p>BENEXPRESS utilizará la información proporcionada por los usuarios para llevar a cabo las operaciones relacionadas con el registro, administración de cuentas, gestión de tiendas, productos y pedidos. Su tratamiento deberá realizarse conforme al aviso de privacidad y a las disposiciones legales aplicables en materia de protección de datos personales.</p>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-gray-900 mb-1">7. Uso permitido de la plataforma</h4>
+                <p>Los usuarios deberán utilizar BENEXPRESS de manera responsable y exclusivamente para los fines establecidos por la plataforma. Queda prohibido proporcionar información falsa, realizar actividades fraudulentas, intentar acceder a cuentas ajenas o efectuar acciones que comprometan la seguridad, disponibilidad o funcionamiento del sistema.</p>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-gray-900 mb-1">8. Responsabilidad y disponibilidad del servicio</h4>
+                <p>La plataforma podrá presentar interrupciones temporales debido a actividades de mantenimiento, actualizaciones o situaciones técnicas relacionadas con su infraestructura de alojamiento. Se procurará mantener la disponibilidad del servicio y restablecer su funcionamiento cuando se presenten inconvenientes técnicos.</p>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-gray-900 mb-1">9. Propiedad intelectual</h4>
+                <p>El diseño, código fuente, estructura y demás elementos que conforman BENEXPRESS pertenecen a sus respectivos autores o titulares de derechos. Su reproducción, distribución, modificación o utilización con fines comerciales por terceros requerirá la autorización correspondiente.</p>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-gray-900 mb-1">10. Modificaciones de los términos y condiciones</h4>
+                <p>Los presentes términos y condiciones podrán actualizarse cuando se incorporen nuevas funcionalidades o se realicen cambios en el funcionamiento de BENEXPRESS. Las modificaciones deberán darse a conocer a los usuarios mediante los medios disponibles en la plataforma.</p>
+            </div>
+
+        </div>
+    </details>
+
+    <div class="mt-4 pt-3 border-t border-gray-200">
+        <label class="flex items-start gap-3 cursor-pointer">
+            <input
+                type="checkbox"
+                name="terms_accepted"
+                value="1"
+                required
+                {{ old('terms_accepted') ? 'checked' : '' }}
+                class="mt-1 w-4 h-4 accent-green-600"
+            >
+
+            <span class="text-xs text-gray-700">
+                He leído y acepto los
+                <strong class="text-brand-green">
+                    Términos y Condiciones de BENEXPRESS
+                </strong>.
+                Esta aceptación es obligatoria para crear mi cuenta.
+            </span>
+        </label>
+
+        @error('terms_accepted')
+            <p class="text-red-600 text-xs mt-2">
+                {{ $message }}
+            </p>
+        @enderror
+    </div>
+
+</div>
+
                 <!-- Botón de Envío Dinámico -->
                 <button type="submit" id="submit-btn" class="w-full bg-brand-dark hover:bg-gray-800 text-white font-bold py-3 rounded-lg text-sm transition shadow mb-4">
                     Crear cuenta

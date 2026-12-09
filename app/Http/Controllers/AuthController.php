@@ -71,6 +71,7 @@ class AuthController extends Controller
             'phone' => 'required|string|max:20',
             'password' => 'required|min:6|confirmed',
             'ine_image' => 'nullable|image|max:5120', // Máx 5MB
+            'terms_accepted' => 'required|accepted',
         ]);
 
         // Manejo de la subida de INE
@@ -87,6 +88,8 @@ class AuthController extends Controller
             'password' => Hash::make($request->password),
             'role' => $request->role,
             'ine_image_path' => $inePath,
+            'terms_accepted_at' => now(),
+            'terms_version' => '1.0',
         ]);
 
         // Si se registró como Proveedor (Ventana 4)
