@@ -39,11 +39,7 @@
             Gestión de categorías
 
         </a>
-        <a href="{{ route('admin.dashboard') }}#envios"
-           class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-100">
-            <i class="fa-solid fa-truck w-5"></i>
-            Envíos
-        </a>
+    
 
         <a href="{{ route('admin.sales') }}"
         class="flex items-center gap-3 px-4 py-3 rounded-xl {{ request()->routeIs('admin.sales') ? 'bg-emerald-50 text-emerald-700 font-bold' : 'text-gray-600 hover:bg-gray-100' }}">
@@ -51,17 +47,9 @@
             Ventas
         </a>
 
-        <a href="{{ route('admin.dashboard') }}#reportes"
-           class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-100">
-            <i class="fa-solid fa-file-lines w-5"></i>
-            Reportes
-        </a>
+       
 
-        <a href="{{ route('admin.dashboard') }}#configuracion"
-           class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-100">
-            <i class="fa-solid fa-gear w-5"></i>
-            Configuración
-        </a>
+    
 
     </nav>
 

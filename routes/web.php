@@ -11,6 +11,7 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\VendorOrderController;
 use App\Http\Controllers\FavoriteController;
+use App\Http\Controllers\ContactController;
 
 // Ventana 1: Página Principal
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -97,8 +98,12 @@ Route::get('/tiendas', [StoreController::class, 'index'])->name('stores.index');
 Route::get('/tiendas/{id}', [StoreController::class, 'show'])->name('stores.show');
 // Rutas Informativas Estáticas
 Route::view('/nosotros', 'pages.about')->name('about');
-Route::view('/contacto', 'pages.contact')->name('contact');
+Route::get('/contacto', [ContactController::class, 'show'])
+    ->name('contact');
 
+Route::post('/contacto', [ContactController::class, 'send'])
+    ->middleware('throttle:5,1')
+    ->name('contact.send');
 
 
 // Rutas de Recuperación de Contraseña

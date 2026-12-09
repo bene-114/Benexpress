@@ -76,48 +76,174 @@
     </div>
 
     <!-- FORMULARIO DE MENSAJE -->
-    <div class="md:col-span-7">
-        <div class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
-            <h2 class="text-lg font-bold text-gray-900 mb-4">Envíanos un mensaje</h2>
+<div class="md:col-span-7">
+    <div class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
 
-            <form action="#" method="POST" onsubmit="alert('¡Gracias por tu mensaje! Nos pondremos en contacto contigo a la brevedad.'); return false;" class="space-y-4">
+        <h2 class="text-lg font-bold text-gray-900 mb-4">
+            Envíanos un mensaje
+        </h2>
+
+        @if(session('success'))
+            <div class="bg-green-50 border border-green-200 text-green-700 p-3 rounded-lg text-sm mb-4">
+                {{ session('success') }}
+            </div>
+        @endif
+
+        @if(session('error'))
+            <div class="bg-red-50 border border-red-200 text-red-700 p-3 rounded-lg text-sm mb-4">
+                {{ session('error') }}
+            </div>
+        @endif
+
+        <form id="contactForm"
+              action="{{ route('contact.send') }}"
+              method="POST"
+              class="space-y-4">
+
+            @csrf
+
+            <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">
+                    Nombre completo
+                </label>
+                <input type="text"
+                       name="name"
+                       value="{{ old('name') }}"
+                       required
+                       maxlength="100"
+                       placeholder="Tu nombre"
+                       class="w-full px-3 py-2 border border-gray-300 rounded-xl text-xs">
+                @error('name')
+                    <p class="text-red-600 text-xs mt-1">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
                 <div>
-                    <label class="block text-xs font-bold text-gray-700 mb-1">Nombre completo</label>
-                    <input type="text" required placeholder="Tu nombre" class="w-full px-3 py-2 border border-gray-300 rounded-xl text-xs focus:outline-none focus:border-brand-green">
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold text-gray-700 mb-1">Correo electrónico</label>
-                        <input type="email" required placeholder="correo@ejemplo.com" class="w-full px-3 py-2 border border-gray-300 rounded-xl text-xs focus:outline-none focus:border-brand-green">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-gray-700 mb-1">Teléfono</label>
-                        <input type="tel" placeholder="961 000 0000" class="w-full px-3 py-2 border border-gray-300 rounded-xl text-xs focus:outline-none focus:border-brand-green">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-gray-700 mb-1">Asunto</label>
-                    <select class="w-full px-3 py-2 border border-gray-300 rounded-xl text-xs focus:outline-none focus:border-brand-green">
-                        <option>Dudas generales</option>
-                        <option>Quiero registrar mi tienda / negocio</option>
-                        <option>Soporte con un pedido</option>
-                        <option>Sugerencias</option>
-                    </select>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">
+                        Correo electrónico
+                    </label>
+                    <input type="email"
+                           name="email"
+                           id="contactEmail"
+                           value="{{ old('email') }}"
+                           required
+                           placeholder="correo@ejemplo.com"
+                           class="w-full px-3 py-2 border border-gray-300 rounded-xl text-xs">
+                    @error('email')
+                        <p class="text-red-600 text-xs mt-1">{{ $message }}</p>
+                    @enderror
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-gray-700 mb-1">Mensaje</label>
-                    <textarea rows="4" required placeholder="Escribe tu mensaje aquí..." class="w-full px-3 py-2 border border-gray-300 rounded-xl text-xs focus:outline-none focus:border-brand-green"></textarea>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">
+                        Teléfono
+                    </label>
+                    <input type="tel"
+                           name="phone"
+                           id="contactPhone"
+                           value="{{ old('phone') }}"
+                           placeholder="Tu teléfono"
+                           class="w-full px-3 py-2 border border-gray-300 rounded-xl text-xs">
+                    @error('phone')
+                        <p class="text-red-600 text-xs mt-1">{{ $message }}</p>
+                    @enderror
                 </div>
 
-                <button type="submit" class="w-full bg-brand-green hover:bg-emerald-800 text-white font-bold py-3 rounded-xl text-xs transition shadow-sm">
-                    Enviar mensaje
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">
+                    Asunto
+                </label>
+                <select name="subject"
+                        id="contactSubject"
+                        required
+                        class="w-full px-3 py-2 border border-gray-300 rounded-xl text-xs">
+
+                    <option value="Dudas generales">Dudas generales</option>
+                    <option value="Quiero registrar mi tienda / negocio">
+                        Quiero registrar mi tienda / negocio
+                    </option>
+                    <option value="Soporte con un pedido">
+                        Soporte con un pedido
+                    </option>
+                    <option value="Sugerencias">Sugerencias</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">
+                    Mensaje
+                </label>
+                <textarea name="message"
+                          id="contactMessage"
+                          rows="4"
+                          required
+                          maxlength="3000"
+                          placeholder="Escribe tu mensaje aquí..."
+                          class="w-full px-3 py-2 border border-gray-300 rounded-xl text-xs">{{ old('message') }}</textarea>
+                @error('message')
+                    <p class="text-red-600 text-xs mt-1">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <button type="submit"
+                    class="w-full bg-brand-green hover:bg-emerald-800 text-white font-bold py-3 rounded-xl text-xs transition shadow-sm">
+                <i class="fa-solid fa-envelope mr-1"></i>
+                Enviar por correo
+            </button>
+
+            @if(!empty($adminPhone))
+                <button type="button"
+                        id="whatsappButton"
+                        class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-xl text-xs transition shadow-sm">
+                    <i class="fa-brands fa-whatsapp mr-1"></i>
+                    Enviar por WhatsApp
                 </button>
-            </form>
-        </div>
+            @else
+                <p class="text-xs text-gray-500 text-center">
+                    El contacto por WhatsApp estará disponible cuando el administrador registre su teléfono.
+                </p>
+            @endif
+
+        </form>
     </div>
+</div>
+
+@if(!empty($adminPhone))
+<script>
+document.getElementById('whatsappButton').addEventListener('click', function () {
+
+    const form = document.getElementById('contactForm');
+
+    if (!form.reportValidity()) {
+        return;
+    }
+
+    const phone = @json(preg_replace('/\D/', '', $adminPhone));
+
+    const name = document.querySelector('[name="name"]').value;
+    const email = document.getElementById('contactEmail').value;
+    const userPhone = document.getElementById('contactPhone').value;
+    const subject = document.getElementById('contactSubject').value;
+    const message = document.getElementById('contactMessage').value;
+
+    const text =
+        "Hola, BENEXPRESS. Me comunico desde el formulario de contacto.\n\n" +
+        "Nombre: " + name + "\n" +
+        "Correo: " + email + "\n" +
+        "Teléfono: " + (userPhone || "No proporcionado") + "\n" +
+        "Asunto: " + subject + "\n\n" +
+        "Mensaje: " + message;
+
+    const url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(text);
+
+    window.open(url, '_blank');
+});
+</script>
+@endif
 
 </div>
 @endsection

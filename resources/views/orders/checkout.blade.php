@@ -18,6 +18,9 @@
 <form action="{{ route('checkout.store') }}" method="POST">
     @csrf
     <input type="hidden" name="product_id" value="{{ $product->id }}">
+    @if(!empty($cartItemId))
+    <input type="hidden" name="cart_item_id" value="{{ $cartItemId }}">
+    @endif
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
 

@@ -60,9 +60,19 @@
         <h1 class="text-2xl font-black text-gray-900 mb-2">{{ $product->name }}</h1>
 
         <!-- Enlace a la Tienda -->
-        <a href="#" class="inline-flex items-center gap-1.5 text-xs text-brand-green font-bold hover:underline mb-3">
-            <i class="fa-solid fa-store"></i> Tienda: {{ $product->vendor->store_name ?? 'Comercio Local' }} &gt;
-        </a>
+        @if($product->vendor)
+    <a href="{{ route('stores.show', $product->vendor->id) }}"
+       class="inline-flex items-center gap-1.5 text-xs text-brand-green font-bold hover:underline mb-3">
+
+        <i class="fa-solid fa-store"></i>
+        Tienda: {{ $product->vendor->store_name }} &gt;
+
+    </a>
+@else
+    <span class="text-xs text-gray-500">
+        Comercio Local
+    </span>
+@endif
 
         <!-- Calificación -->
         <div class="flex items-center gap-2 mb-4">
@@ -162,9 +172,33 @@
                 // document.getElementById('form-qty').value = current;
             </script>
                
-                <button type="button" class="w-full border border-gray-300 hover:bg-gray-50 text-gray-700 font-bold py-2.5 rounded-xl text-xs transition flex items-center justify-center gap-2">
-                    <i class="fa-regular fa-heart text-red-500"></i> Guardar en favoritos
-                </button>
+                @if(Auth::check() && Auth::user()->role === 'cliente')
+
+    <form action="{{ route('favorites.toggle', $product->id) }}"
+          method="POST">
+        @csrf
+
+        <button type="submit"
+                class="w-full border border-gray-300 hover:bg-gray-50 text-gray-700 font-bold py-2.5 rounded-xl text-xs transition flex items-center justify-center gap-2">
+
+            <i class="{{ $isFavorite ? 'fa-solid' : 'fa-regular' }} fa-heart text-red-500"></i>
+
+            {{ $isFavorite ? 'Quitar de favoritos' : 'Guardar en favoritos' }}
+
+        </button>
+    </form>
+
+@elseif(!Auth::check())
+
+    <a href="{{ route('login') }}"
+       class="w-full border border-gray-300 hover:bg-gray-50 text-gray-700 font-bold py-2.5 rounded-xl text-xs transition flex items-center justify-center gap-2">
+
+        <i class="fa-regular fa-heart text-red-500"></i>
+        Inicia sesión para guardar
+
+    </a>
+
+@endif
             </div>
 
             <hr class="border-gray-200">
@@ -198,9 +232,12 @@
                     <span class="text-[10px] text-gray-400 font-bold uppercase block">Vendido por</span>
                     <span class="text-xs font-bold text-gray-800">{{ $product->vendor->store_name ?? 'Nombre de la tienda' }}</span>
                 </div>
-                <a href="#" class="px-3 py-1.5 border border-gray-300 text-xs font-bold text-gray-700 rounded-lg hover:bg-gray-100 transition">
-                    Ver tienda
-                </a>
+                @if($product->vendor)
+    <a href="{{ route('stores.show', $product->vendor->id) }}"
+       class="px-3 py-1.5 border border-gray-300 text-xs font-bold text-gray-700 rounded-lg hover:bg-gray-100 transition">
+        Ver tienda
+    </a>
+@endif
             </div>
 
         </div>

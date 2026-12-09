@@ -245,6 +245,149 @@
 
                     @endforeach
 
+                    {{-- INFORMACIÓN DE PAGO Y ENTREGA --}}
+<div class="rounded-xl border p-4 space-y-3">
+
+    @if($order->payment_method === 'transferencia')
+
+        {{-- PAGO POR TRANSFERENCIA --}}
+        <div class="flex items-center gap-2 text-blue-800 font-bold text-sm">
+            <i class="fa-solid fa-building-columns"></i>
+            Información para realizar tu pago
+        </div>
+
+        <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 space-y-3">
+
+            <p class="text-xs text-blue-900">
+                Para continuar con tu pedido, realiza una transferencia
+                bancaria a la cuenta de la tienda.
+            </p>
+
+            <div>
+                <p class="text-xs text-gray-600 mb-1">
+                    Tienda
+                </p>
+
+                <p class="text-sm font-bold text-gray-900">
+                    {{ $order->vendor->store_name ?? 'Comercio Local' }}
+                </p>
+            </div>
+
+            <div>
+                <p class="text-xs text-gray-600 mb-1">
+                    CLABE interbancaria
+                </p>
+
+                @if($order->vendor && $order->vendor->clabe)
+
+                    <div class="flex flex-col sm:flex-row gap-2">
+
+                        <div class="flex-1 bg-white border border-blue-200 rounded-lg p-3 font-mono font-bold text-sm text-center tracking-wider break-all">
+                            {{ $order->vendor->clabe }}
+                        </div>
+
+                        <button
+                            type="button"
+                            onclick="navigator.clipboard.writeText('{{ $order->vendor->clabe }}').then(() => alert('CLABE copiada correctamente'))"
+                            class="bg-blue-700 hover:bg-blue-800 text-white px-4 py-2 rounded-lg text-xs font-bold">
+
+                            <i class="fa-solid fa-copy mr-1"></i>
+                            Copiar CLABE
+
+                        </button>
+
+                    </div>
+
+                @else
+
+                    <div class="bg-yellow-50 border border-yellow-200 text-yellow-800 p-3 rounded-lg text-xs">
+                        La tienda todavía no ha registrado su CLABE interbancaria.
+                        Contacta al proveedor para obtener los datos de pago.
+                    </div>
+
+                @endif
+            </div>
+
+            <div class="border-t border-blue-200 pt-3">
+
+                <p class="text-xs text-blue-900">
+                    <i class="fa-solid fa-circle-info mr-1"></i>
+
+                    Una vez realizado el pago, el proveedor deberá confirmar
+                    su recepción para comenzar a preparar tu pedido.
+                </p>
+
+            </div>
+
+        </div>
+
+        {{-- MENSAJE SEGÚN LA ENTREGA --}}
+        @if($order->delivery_type === 'recoleccion')
+
+            <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-3 text-xs text-emerald-800">
+                <i class="fa-solid fa-store mr-1"></i>
+
+                Después de que el proveedor confirme tu pago,
+                podrás pasar al local para recoger tu producto.
+            </div>
+
+        @else
+
+            <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-3 text-xs text-emerald-800">
+                <i class="fa-solid fa-truck mr-1"></i>
+
+                Después de que el proveedor confirme tu pago,
+                preparará tu pedido y lo enviará a la dirección que registraste.
+            </div>
+
+        @endif
+
+    @elseif($order->payment_method === 'efectivo')
+
+        {{-- PAGO EN EFECTIVO --}}
+        <div class="flex items-center gap-2 text-emerald-800 font-bold text-sm">
+            <i class="fa-solid fa-money-bill-wave"></i>
+            Pago en efectivo
+        </div>
+
+        @if($order->delivery_type === 'recoleccion')
+
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-xs text-emerald-900">
+
+                <p class="font-bold mb-2">
+                    <i class="fa-solid fa-store mr-1"></i>
+                    Recoge tu pedido en el local
+                </p>
+
+                Puedes pasar a la tienda para realizar el pago
+                en efectivo y recoger tu producto.
+
+                <p class="mt-2 font-bold">
+                    Tienda: {{ $order->vendor->store_name ?? 'Comercio Local' }}
+                </p>
+
+            </div>
+
+        @else
+
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-xs text-emerald-900">
+
+                <p class="font-bold mb-2">
+                    <i class="fa-solid fa-truck mr-1"></i>
+                    Pago al recibir tu pedido
+                </p>
+
+                Tu pedido será enviado a la dirección registrada.
+                Podrás realizar el pago en efectivo cuando recibas
+                el producto.
+
+            </div>
+
+        @endif
+
+    @endif
+
+</div>
                     <!-- SEGUIMIENTO DEL PEDIDO -->
                     @php
 

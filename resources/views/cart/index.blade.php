@@ -66,8 +66,12 @@
 
                     <!-- Botón Comprar Producto Independiente & Eliminar -->
                     <div class="flex flex-col gap-2">
-                        <a href="{{ route('checkout', $item->product->id) }}?quantity={{ $item->quantity }}" class="bg-brand-dark hover:bg-gray-800 text-white font-bold px-3.5 py-2 rounded-xl text-xs transition flex items-center justify-center gap-1.5 shadow">
-                            <i class="fa-solid fa-bag-shopping"></i> Comprar
+                        <a href="{{ route('checkout', $item->product->id) }}?quantity={{ $item->quantity }}&cart_item_id={{ $item->id }}"
+                        class="bg-brand-dark hover:bg-gray-800 text-white font-bold px-3.5 py-2 rounded-xl text-xs transition flex items-center justify-center gap-1.5 shadow">
+
+                            <i class="fa-solid fa-bag-shopping"></i>
+                            Comprar
+
                         </a>
                         <form action="{{ route('cart.remove', $item->id) }}" method="POST" class="inline text-center">
                             @csrf
