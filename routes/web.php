@@ -47,7 +47,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/carrito/eliminar/{id}', [CartController::class, 'remove'])->name('cart.remove');
     Route::post('/carrito/vaciar', [CartController::class, 'clear'])->name('cart.clear');
     
-    Route::middleware('role:proveedor')->group(function(){
+    Route::middleware(['role:proveedor' ,'vendor.approved'])->group(function(){
     //rutas del proveedor 
     Route::get('/mi-negocio', [VendorProductController::class, 'index'])->name('vendor.dashboard');
     Route::get('/mi-negocio/productos/crear', [VendorProductController::class, 'create'])->name('vendor.products.create');
@@ -66,6 +66,7 @@ Route::middleware('auth')->group(function () {
 
         
     //rutas del admin
+    Route::get('/admin/ventas', [AdminController::class, 'sales'])->name('admin.sales');
     Route::get('/admin/categorias', [AdminController::class, 'categories'])->name('admin.categories');
     Route::patch('/admin/categorias/{id}', [AdminController::class, 'updateCategory'])->name('admin.categories.update');
     Route::get('/admin/productos', [AdminController::class, 'products'])->name('admin.products');

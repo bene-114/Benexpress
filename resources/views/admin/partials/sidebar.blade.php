@@ -45,8 +45,8 @@
             Envíos
         </a>
 
-        <a href="{{ route('admin.dashboard') }}#ventas"
-           class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-100">
+        <a href="{{ route('admin.sales') }}"
+        class="flex items-center gap-3 px-4 py-3 rounded-xl {{ request()->routeIs('admin.sales') ? 'bg-emerald-50 text-emerald-700 font-bold' : 'text-gray-600 hover:bg-gray-100' }}">
             <i class="fa-solid fa-chart-column w-5"></i>
             Ventas
         </a>

@@ -398,4 +398,72 @@ public function updateCategory(Request $request, $id)
     return back()->with('success',
         'Categoría actualizada correctamente.');
 }
+
+// Gestión de ventas
+public function sales(Request $request)
+{
+    $request->validate([
+        'start_date' => 'nullable|date',
+        'end_date' => 'nullable|date|after_or_equal:start_date',
+    ]);
+
+    // Periodo seleccionado; por defecto, el mes actual.
+    $startDate = $request->filled('start_date')
+        ? \Carbon\Carbon::parse($request->start_date)
+        : now()->startOfMonth();
+
+    $endDate = $request->filled('end_date')
+        ? \Carbon\Carbon::parse($request->end_date)
+        : now();
+
+    $start = $startDate->copy()->startOfDay();
+    $end = $endDate->copy()->endOfDay();
+
+    // Solo se consideran pedidos entregados.
+    $salesQuery = Order::where('status', 'entregado')
+        ->whereBetween('created_at', [$start, $end]);
+
+    // Indicadores.
+    $totalSales = (clone $salesQuery)->sum('subtotal');
+    $totalCollected = (clone $salesQuery)->sum('total');
+    $totalOrders = (clone $salesQuery)->count();
+
+    $averageTicket = $totalOrders > 0
+        ? $totalCollected / $totalOrders
+        : 0;
+
+    // Ventas agrupadas por día.
+    $salesByDay = (clone $salesQuery)
+        ->selectRaw('DATE(created_at) as sale_date, SUM(subtotal) as total_sales')
+        ->groupByRaw('DATE(created_at)')
+        ->orderBy('sale_date')
+        ->get();
+
+    $salesLabels = $salesByDay->map(function ($sale) {
+        return \Carbon\Carbon::parse($sale->sale_date)->format('d/m/Y');
+    })->values();
+
+    $salesValues = $salesByDay->map(function ($sale) {
+        return (float) $sale->total_sales;
+    })->values();
+
+    // Historial de ventas.
+    $orders = (clone $salesQuery)
+        ->with(['user', 'vendor'])
+        ->latest()
+        ->paginate(10)
+        ->withQueryString();
+
+    return view('admin.sales', compact(
+        'totalSales',
+        'totalCollected',
+        'totalOrders',
+        'averageTicket',
+        'salesLabels',
+        'salesValues',
+        'orders',
+        'startDate',
+        'endDate'
+    ));
+}
 }
