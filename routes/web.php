@@ -61,6 +61,8 @@ Route::middleware('auth')->group(function () {
     Route::patch('/mi-negocio/pedidos/{id}/estado', [VendorOrderController::class, 'updateStatus'])
     ->name('vendor.orders.status');
     //rutas del admin
+    Route::get('/admin/productos', [AdminController::class, 'products'])->name('admin.products');
+    Route::get('/admin/proveedores',[AdminController::class, 'vendors'])->name('admin.vendors');
     Route::patch('/admin/usuarios/{id}/rol', [AdminController::class, 'updateUserRole'])->name('admin.users.role');
     Route::delete('/admin/usuarios/{id}', [AdminController::class, 'destroyUser'])->name('admin.users.destroy');
     Route::patch('/admin/proveedores/{id}/solicitud', [AdminController::class, 'reviewVendorRequest'])->name('admin.vendors.review');

@@ -1,13 +1,17 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="max-w-7xl mx-auto px-4 py-6">
+
+<div class="min-h-screen bg-gray-100">
+    <div class="flex flex-col lg:flex-row gap-6 p-4 lg:p-6">
+
+        @include('admin.partials.sidebar')
+
+        <main class="flex-1 min-w-0 space-y-6">
+            <div class="max-w-7xl mx-auto px-4 py-6">
 
     <div class="mb-8">
-        <a href="{{ route('admin.dashboard') }}"
-           class="text-sm text-gray-500 hover:text-green-700">
-            <i class="fa-solid fa-arrow-left mr-1"></i> Volver al panel
-        </a>
+        
 
         <h1 class="text-2xl font-black text-gray-900 mt-3">
             Gestión de usuarios
@@ -290,5 +294,8 @@
         </div>
     </section>
 
+            </div>
+        </main>
+    </div>
 </div>
 @endsection

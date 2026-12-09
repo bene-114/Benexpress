@@ -267,4 +267,71 @@ public function destroyUser($id)
         ->with('success', 'Usuario eliminado correctamente.');
 }
 
+// Gestión de proveedores
+public function vendors(Request $request)
+{
+    $search = $request->input('search');
+    $status = $request->input('status');
+
+    $vendors = VendorProfile::with(['user', 'category'])
+        ->withCount(['products', 'orders'])
+        ->when($search, function ($query) use ($search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('store_name', 'like', "%{$search}%")
+                  ->orWhereHas('user', function ($userQuery) use ($search) {
+                      $userQuery->where('name', 'like', "%{$search}%")
+                                ->orWhere('email', 'like', "%{$search}%");
+                  });
+            });
+        })
+        ->when(
+            in_array($status, ['pendiente', 'aprobado', 'rechazado']),
+            function ($query) use ($status) {
+                $query->where('status', $status);
+            }
+        )
+        ->latest()
+        ->paginate(10)
+        ->withQueryString();
+
+    return view('admin.vendors', compact(
+        'vendors',
+        'search',
+        'status'
+    ));
+}
+
+// Gestión de productos
+public function products(Request $request)
+{
+    $search = $request->input('search');
+    $category = $request->input('category');
+
+    $products = Product::with(['vendor.user', 'category'])
+        ->when($search, function ($query) use ($search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                  ->orWhereHas('vendor', function ($vendorQuery) use ($search) {
+                      $vendorQuery->where('store_name', 'like', "%{$search}%");
+                  });
+            });
+        })
+        ->when($category, function ($query) use ($category) {
+            $query->where('category_id', $category);
+        })
+        ->latest()
+        ->paginate(10)
+        ->withQueryString();
+
+    $categories = Category::where('type', 'producto')
+        ->orderBy('name')
+        ->get();
+
+    return view('admin.products', compact(
+        'products',
+        'categories',
+        'search',
+        'category'
+    ));
+}
 }
